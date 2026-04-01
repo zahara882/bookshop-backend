@@ -5,13 +5,6 @@ const jwt = require('jsonwebtoken')
 const db = require('../data/db')
 
 const SECRET = process.env.JWT_SECRET || 'bookshop_secret_key'
-```
-
-**4. Crée un fichier `.gitignore`** à la racine de `bookshop-backend` :
-```
-node_modules
-.env
-data/bookshop.db
 
 // POST /api/auth/inscription
 router.post('/inscription', function(req, res) {
@@ -29,7 +22,7 @@ router.post('/inscription', function(req, res) {
 
   const hash = bcrypt.hashSync(password, 10)
 
-  const result = db.prepare(
+  db.prepare(
     'INSERT INTO utilisateurs (nom, email, password) VALUES (?, ?, ?)'
   ).run(nom, email, hash)
 
